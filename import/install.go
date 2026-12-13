@@ -5,14 +5,21 @@ import (
 	"fmt"
 	"io/ioutil"
 	"log"
+	"os"
 	"strings"
 
+	"github.com/joho/godotenv"
 	_ "github.com/lib/pq"
 )
 
 func main() {
 	// Database connection string for your remote PostgreSQL database
-	connStr := "postgres://username:password@remote-host:port/database?sslmode=disable"
+	// Reads DATABASE_URL from the project's .env file (run from the project root)
+	_ = godotenv.Load()
+	connStr := os.Getenv("DATABASE_URL")
+	if connStr == "" {
+		log.Fatal("DATABASE_URL not set in environment")
+	}
 
 	// Open database connection
 	db, err := sql.Open("postgres", connStr)
